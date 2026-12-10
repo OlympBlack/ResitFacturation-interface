@@ -20,13 +20,11 @@
                     <th>#</th>
                     <th>Référence</th>
                     <th>Client</th>
-                    <th>Titre</th>
                     <th>Type</th>
                     <th>Date émission</th>
                     <th>Total TTC</th>
-                    <th>Normalisation</th>
-                    <th>Paiement</th>
-                    <th style="width: 150px;">Action</th>
+                    <th>Statut</th>
+                    <th style="width: 190px;">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -35,23 +33,14 @@
                     <td>{{ facture.reference || "-" }}</td>
                     <td>{{ nomClient(facture) }}</td>
                     <td>
-                      <span class="badge" :class="badgeTitre(facture.titre)">{{ facture.titre || "FACTURE" }}</span>
-                    </td>
-                    <td>
                       <span v-if="facture.typeFacture">{{ facture.typeFacture.libelle }}</span>
                       <span v-else>{{ facture.type_facture?.libelle || "-" }}</span>
                     </td>
                     <td>{{ formatDate(facture.date_emission || facture.created_at) }}</td>
                     <td>{{ formatMontant(facture.montant_ttc || facture.montant_total) }}</td>
                     <td>
-                      <span v-if="facture.normalisation" class="badge" :class="badgeNormalisation(facture.normalisation.statut)">
-                        {{ facture.normalisation.statut }}
-                      </span>
-                      <span v-else class="badge bg-light text-dark">non normalisée</span>
-                    </td>
-                    <td>
-                      <span class="badge" :class="badgeStatut(facture.statut_paiement)">
-                        {{ libelleStatut(facture.statut_paiement) }}
+                      <span class="badge" :class="badgeStatutFacture(facture)">
+                        {{ libelleStatutFacture(facture) }}
                       </span>
                     </td>
                     <td class="text-center">
@@ -67,13 +56,35 @@
                         </nuxt-link>
                         <button
                           type="button"
-                          class="badge bg-secondary d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
+                          class="badge bg-success d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
                           style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
                           title="Télécharger le PDF"
                           v-tooltip="'Télécharger le PDF'"
                           @click="telechargerPDF(facture)"
                         >
                           <i class="ri-download-line fs-14"></i>
+                        </button>
+                        <button
+                          v-if="statutFacture(facture) === 'non_normalisee'"
+                          type="button"
+                          class="badge bg-warning text-dark d-inline-flex align-items-center justify-content-center p-2 border-0 shadow-sm"
+                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
+                          title="Normaliser la facture"
+                          v-tooltip="'Normaliser la facture'"
+                          @click="normaliser(facture)"
+                        >
+                          <i class="ri-shield-check-line fs-14"></i>
+                        </button>
+                        <button
+                          v-if="statutFacture(facture) === 'normalisee'"
+                          type="button"
+                          class="badge bg-warning text-dark d-inline-flex align-items-center justify-content-center p-2 border-0 shadow-sm"
+                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
+                          title="Annuler la normalisation"
+                          v-tooltip="'Annuler la normalisation'"
+                          @click="annulerNormalisation(facture)"
+                        >
+                          <i class="ri-shield-cross-line fs-14"></i>
                         </button>
                         <button
                           type="button"
@@ -89,7 +100,7 @@
                     </td>
                   </tr>
                   <tr v-if="factures.length === 0">
-                    <td colspan="10" class="text-center text-muted py-3">Aucune facture</td>
+                    <td colspan="8" class="text-center text-muted py-3">Aucune facture</td>
                   </tr>
                 </tbody>
               </table>
@@ -146,30 +157,68 @@ export default {
       if (!date) return "-";
       return new Date(date).toLocaleDateString("fr-FR");
     },
-    badgeStatut(statut) {
-      return { paye: "bg-success", partiel: "bg-warning text-dark", impaye: "bg-danger" }[statut] || "bg-secondary";
+    statutFacture(facture) {
+      if (facture.titre === "FACTURE D'AVOIR" || facture.statut === "annulee") {
+        return "avoir";
+      }
+      if (facture.normalisation && facture.normalisation.statut === "confirmee") {
+        return "normalisee";
+      }
+      return "non_normalisee";
     },
-    badgeTitre(titre) {
+    libelleStatutFacture(facture) {
       return {
-        "FACTURE": "bg-primary",
-        "FACTURE NORMALISÉE": "bg-success",
-        "FACTURE D'AVOIR": "bg-secondary",
-      }[titre] || "bg-primary";
+        avoir: "Avoir",
+        normalisee: "Normalisée",
+        non_normalisee: "Non normalisée",
+      }[this.statutFacture(facture)];
     },
-    badgeNormalisation(statut) {
+    badgeStatutFacture(facture) {
       return {
-        confirmee: "bg-success",
-        en_attente: "bg-warning text-dark",
-        rejetee: "bg-danger",
-        erreur_api: "bg-danger",
-        erreur_reseau: "bg-danger",
-        ecart_totaux: "bg-danger",
-        annulee: "bg-secondary",
-        expiree: "bg-secondary",
-      }[statut] || "bg-light text-dark";
+        avoir: "bg-secondary",
+        normalisee: "bg-success",
+        non_normalisee: "bg-warning text-dark",
+      }[this.statutFacture(facture)];
     },
-    libelleStatut(statut) {
-      return { paye: "Payée", partiel: "Partielle", impaye: "Impayée" }[statut] || statut || "-";
+    async normaliser(facture) {
+      const confirmation = await Swal.fire({
+        title: "Normaliser la facture ?",
+        text: "La facture sera soumise à la DGI pour normalisation.",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Oui, normaliser",
+        cancelButtonText: "Annuler",
+      });
+      if (!confirmation.isConfirmed) return;
+      await this.executerAction(`/api/factures/${facture.id}/normaliser`, "Facture normalisée.");
+    },
+    async annulerNormalisation(facture) {
+      const confirmation = await Swal.fire({
+        title: "Annuler la normalisation ?",
+        text: "Une facture d'avoir sera émise auprès de la DGI et la facture sera annulée.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Oui, annuler",
+        cancelButtonText: "Non",
+        confirmButtonColor: "#d33",
+      });
+      if (!confirmation.isConfirmed) return;
+      await this.executerAction(`/api/factures/${facture.id}/annuler`, "Normalisation annulée.");
+    },
+    async executerAction(url, succesMessage) {
+      try {
+        const { data } = await axios.post(url);
+        if (data.success) {
+          await Swal.fire("Succès!", data.message || succesMessage, "success");
+        } else {
+          await Swal.fire("Information", data.message || "Action terminée.", "warning");
+        }
+      } catch (error) {
+        const message = error.response?.data?.message || "L'opération a échoué.";
+        Swal.fire("Erreur!", message, "error");
+      } finally {
+        await this.charger();
+      }
     },
     telechargerPDF(facture) {
       if (!facture) return;

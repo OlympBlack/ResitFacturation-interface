@@ -2,7 +2,7 @@
   <aside class="app-sidebar sticky" id="sidebar">
     <div class="main-sidebar-header">
       <NuxtLink to="/dashboard" class="header-logo">
-        <img src="/images/brand-logos/Logo.png" alt="ResitFacturation" class="rf-logo" />
+        <img src="/images/brand-logos/Logo-crop.png" alt="ResitFacturation" class="rf-logo" />
       </NuxtLink>
     </div>
     <div class="main-sidebar" id="sidebar-scroll">

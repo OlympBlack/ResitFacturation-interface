@@ -18,7 +18,7 @@ export default defineNuxtConfig({
     head: {
       title: "ResitFacturation",
       link: [
-        { rel: "icon", type: "image/x-icon", href: "/images/brand-logos/favicon.ico" },
+        { rel: "icon", type: "image/png", href: "/images/brand-logos/favicon.png" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
         {

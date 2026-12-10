@@ -2,7 +2,7 @@
   <aside class="app-sidebar sticky" id="sidebar">
     <div class="main-sidebar-header">
       <NuxtLink to="/dashboard" class="header-logo">
-        <span class="fw-bold" style="color: #3b82f6">Resit</span>
+        <img src="/images/brand-logos/Logo.png" alt="ResitFacturation" class="rf-logo" />
       </NuxtLink>
     </div>
     <div class="main-sidebar" id="sidebar-scroll">
@@ -71,6 +71,7 @@ export default {
         { title: "Types de facture", path: "/types-facture", icon: "ri-price-tag-3-line" },
         { title: "Gestion des articles", path: "/articles", icon: "ri-shopping-bag-3-line" },
         { title: "Groupes de facturation", path: "/groupes-facturation", icon: "ri-stack-line" },
+        { title: "Types d'AIB", path: "/types-aib", icon: "ri-percent-line" },
       ],
     };
   },
@@ -89,3 +90,12 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.rf-logo {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+</style>

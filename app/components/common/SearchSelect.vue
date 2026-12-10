@@ -3,6 +3,7 @@
     <div
       class="rf-search-control form-control"
       :class="{ open: ouvert }"
+      @mousedown="onControlMouseDown"
       @click="activer"
     >
       <span v-if="!ouvert" class="rf-search-value" :class="{ 'rf-search-placeholder': !selectedLabel }">
@@ -89,6 +90,13 @@ export default {
     },
     estSelectionne(option) {
       return this.estEgal(option.value, this.modelValue);
+    },
+    onControlMouseDown(event) {
+      if (this.ouvert || this.disabled) {
+        return;
+      }
+      event.preventDefault();
+      this.activer();
     },
     activer() {
       if (this.disabled || this.ouvert) {

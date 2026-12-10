@@ -92,10 +92,10 @@ export default {
 </script>
 
 <style scoped>
-.rf-logo {
-  height: 40px;
+.app-sidebar .main-sidebar-header .header-logo img.rf-logo {
+  height: 48px;
   width: auto;
-  max-width: 100%;
+  max-width: 90%;
   object-fit: contain;
 }
 </style>

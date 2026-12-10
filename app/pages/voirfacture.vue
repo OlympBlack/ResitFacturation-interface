@@ -91,7 +91,7 @@
                   <tbody>
                     <tr v-for="(ligne, index) in facture.lignes" :key="ligne.id">
                       <td>{{ index + 1 }}</td>
-                      <td>{{ ligne.designation }} <small class="text-muted">({{ ligne.tax_group }})</small></td>
+                      <td>{{ ligne.designation }}</td>
                       <td class="text-center">{{ formatQte(ligne.quantite) }}</td>
                       <td>{{ ligne.unite }}</td>
                       <td class="text-end">{{ formatMontant(ligne.prix_unitaire) }}</td>

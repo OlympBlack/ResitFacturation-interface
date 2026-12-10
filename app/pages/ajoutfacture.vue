@@ -63,8 +63,8 @@
                   <label class="form-label">Type AIB</label>
                   <select v-model="form.type_aib_id" class="form-select" @change="onTypeAibChange">
                     <option :value="null">-- Aucun AIB --</option>
-                    <option v-for="aib in typesAib" :key="aib.id" :value="aib.id">
-                      {{ aib.libelle }} {{ Number(aib.taux) > 0 ? `(${aib.taux}%)` : "" }}
+                    <option v-for="aib in typesAib" :key="aib.id" :value="aib.id" :title="aib.description">
+                      {{ libelleAib(aib) }}
                     </option>
                   </select>
                   <small v-if="selectedAibDescription" class="text-muted d-block mt-1 fs-11">
@@ -90,7 +90,6 @@
                         <th style="width: 110px;" class="text-center">Qté</th>
                         <th style="width: 110px;">Unité</th>
                         <th style="width: 150px;" class="text-end">PU TTC</th>
-                        <th style="width: 150px;">Groupe</th>
                         <th style="width: 90px;" class="text-center">TVA %</th>
                         <th style="width: 150px;" class="text-end">Montant TTC</th>
                         <th style="width: 50px;" class="text-center"></th>
@@ -134,19 +133,13 @@
                           />
                         </td>
                         <td>
-                          <select v-model="ligne.tax_group" class="form-select form-select-sm" @change="onGroupeChange(ligne)">
-                            <option v-for="g in groupesFacturation" :key="g.code" :value="g.code">
-                              {{ g.code }} — {{ g.libelle }}
-                            </option>
-                          </select>
-                        </td>
-                        <td>
                           <input
                             type="number"
                             min="0"
                             step="1"
                             v-model.number="ligne.taux_tva"
                             class="form-control form-control-sm text-center"
+                            disabled
                           />
                         </td>
                         <td class="text-end fw-bold">{{ formatMontant(montantLigneTtc(ligne)) }}</td>
@@ -328,7 +321,7 @@ export default {
         this.groupesFacturation = data.data || [];
       } catch (e) {}
       try {
-        const { data } = await axios.get("/api/types-aib");
+        const { data } = await axios.get("/api/types-aib?actifs_seulement=1");
         this.typesAib = data.data || [];
       } catch (e) {}
 
@@ -366,15 +359,13 @@ export default {
           ? Number(article.taux_tva)
           : Number(groupe?.taux_tva) || 0;
     },
-    onGroupeChange(ligne) {
-      const groupe = this.groupesFacturation.find(
-        (g) => String(g.code).toUpperCase() === String(ligne.tax_group).toUpperCase()
-      );
-      ligne.taux_tva = Number(groupe?.taux_tva) || 0;
-    },
     onTypeAibChange() {
       const aib = this.typesAib.find((a) => a.id === this.form.type_aib_id);
       this.form.taux_aib = aib ? Number(aib.taux) || 0 : 0;
+    },
+    libelleAib(aib) {
+      const libelle = aib.libelle || aib.code || "";
+      return libelle.includes("%") ? libelle : `${libelle} (${Number(aib.taux)}%)`;
     },
     ajouterLigne() {
       this.form.lignes.push(ligneVide(this.groupeDefaut()));

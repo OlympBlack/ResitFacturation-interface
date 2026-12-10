@@ -6,124 +6,198 @@
     <div class="row">
       <div class="col-xl-12">
         <div class="card custom-card">
-          <div class="card-header d-flex justify-content-between">
-            <h4 class="card-title">Détail de la facture</h4>
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h4 class="card-title mb-0">Détail de la facture</h4>
+              <span v-if="facture" class="badge mt-1" :class="badgeTitre">{{ facture.titre }}</span>
+            </div>
             <div class="btn-group btn-group-sm">
-              <button class="btn btn-outline-secondary" @click="imprimer">Imprimer</button>
-              <button class="btn btn-outline-secondary" @click="telechargerPDF">Télécharger PDF</button>
+              <button class="btn btn-outline-secondary" @click="telechargerPDF">
+                <i class="ri-download-line me-1"></i> Télécharger PDF
+              </button>
+              <nuxt-link to="/factures" class="btn btn-outline-secondary">
+                <i class="ri-arrow-left-line me-1"></i> Liste
+              </nuxt-link>
             </div>
           </div>
           <div class="card-body">
             <div v-if="loading" class="text-center py-4">
               <div class="spinner-border text-primary" role="status"></div>
             </div>
+            <div v-else-if="!facture" class="alert alert-info text-center py-4">
+              Aucune facture sélectionnée
+            </div>
             <div v-else>
-              <div v-if="!facture" class="alert alert-info text-center py-4">
-                Aucune facture sélectionnée
+              <!-- Infos générales -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Référence</small>
+                  <strong>{{ facture.reference }}</strong>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Date d'émission</small>
+                  <strong>{{ formatDate(facture.date_emission || facture.created_at) }}</strong>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Type</small>
+                  <strong v-if="facture.typeFacture">{{ facture.typeFacture.code }} - {{ facture.typeFacture.libelle }}</strong>
+                  <strong v-else>-</strong>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Client</small>
+                  <strong>{{ nomClient }}</strong>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Mode de paiement</small>
+                  <strong>{{ libelleModePaiement(facture.mode_paiement) }}</strong>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Statut</small>
+                  <span class="badge" :class="statutClasse(facture.statut)">{{ facture.statut }}</span>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Type AIB</small>
+                  <strong v-if="facture.typeAib">{{ facture.typeAib.libelle }} ({{ facture.taux_aib }}%)</strong>
+                  <strong v-else>Aucun</strong>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted d-block">Intitulé</small>
+                  <strong>{{ facture.objet || "-" }}</strong>
+                </div>
+                <div v-if="facture.reference_origine" class="col-md-12">
+                  <small class="text-muted d-block">Référence d'origine (avoir)</small>
+                  <strong>{{ facture.reference_origine }}</strong>
+                </div>
               </div>
 
-              <div v-if="facture">
-                <div class="row mb-4">
-                  <div class="col-6">
-                    <strong>Référence :</strong> {{ facture.reference }}
-                  </div>
-                  <div class="col-6">
-                    <strong>Date :</strong> {{ formatDate(facture.created_at) }}
+              <hr />
+
+              <!-- Lignes -->
+              <h5>Lignes de facture</h5>
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th>#</th>
+                      <th>Désignation</th>
+                      <th class="text-center">Qté</th>
+                      <th>Unité</th>
+                      <th class="text-end">P.U. TTC</th>
+                      <th class="text-end">Montant HT</th>
+                      <th class="text-end">TVA</th>
+                      <th class="text-end">Total TTC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(ligne, index) in facture.lignes" :key="ligne.id">
+                      <td>{{ index + 1 }}</td>
+                      <td>{{ ligne.designation }} <small class="text-muted">({{ ligne.tax_group }})</small></td>
+                      <td class="text-center">{{ formatQte(ligne.quantite) }}</td>
+                      <td>{{ ligne.unite }}</td>
+                      <td class="text-end">{{ formatMontant(ligne.prix_unitaire) }}</td>
+                      <td class="text-end">{{ formatMontant(ligne.montant_ht) }}</td>
+                      <td class="text-end">{{ formatMontant(ligne.montant_tva) }}</td>
+                      <td class="text-end fw-bold">{{ formatMontant(ligne.montant_ttc) }}</td>
+                    </tr>
+                    <tr v-if="facture.lignes.length === 0">
+                      <td colspan="8" class="text-center text-muted">Aucune ligne</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Totaux -->
+              <div class="row justify-content-end mt-3">
+                <div class="col-md-5">
+                  <div class="card mb-0">
+                    <div class="card-body py-3">
+                      <div class="d-flex justify-content-between py-1">
+                        <span>Total HT</span><span>{{ formatMontant(facture.montant_ht) }}</span>
+                      </div>
+                      <div class="d-flex justify-content-between py-1">
+                        <span>TVA</span><span>{{ formatMontant(facture.tva) }}</span>
+                      </div>
+                      <div v-if="Number(facture.montant_aib) > 0" class="d-flex justify-content-between py-1">
+                        <span>AIB ({{ facture.taux_aib }}%)</span><span>{{ formatMontant(facture.montant_aib) }}</span>
+                      </div>
+                      <div class="d-flex justify-content-between py-1 border-top mt-1 pt-2 fw-bold">
+                        <span>Total TTC</span><span>{{ formatMontant(facture.montant_total) }}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
+              </div>
 
-                <div class="row mb-4">
-                  <div class="col-4">
-                    <strong>Type :</strong>
-                    <span v-if="facture.typeFacture">{{ facture.typeFacture.code }} - {{ facture.typeFacture.libelle }}</span>
-                    <span v-else>-</span>
+              <!-- Panneau DGI -->
+              <hr class="my-4" />
+              <h5>Normalisation DGI (e-MCF)</h5>
+
+              <div v-if="norm && norm.statut === 'confirmee'" class="row g-3 align-items-center">
+                <div class="col-md-3 text-center">
+                  <img v-if="norm.qr_svg" :src="norm.qr_svg" alt="QR Code DGI" width="140" height="140" class="border rounded p-1" />
+                </div>
+                <div class="col-md-9">
+                  <div class="row g-2">
+                    <div class="col-md-6"><small class="text-muted d-block">Code MECeF/DGI</small><strong>{{ norm.code_meccef_dgi }}</strong></div>
+                    <div class="col-md-3"><small class="text-muted d-block">NIM</small><strong>{{ norm.e_mcf_nim }}</strong></div>
+                    <div class="col-md-3"><small class="text-muted d-block">Compteur</small><strong>{{ norm.counters }}</strong></div>
+                    <div class="col-md-6"><small class="text-muted d-block">Date/heure DGI</small><strong>{{ norm.dgi_datetime }}</strong></div>
+                    <div class="col-md-6"><small class="text-muted d-block">Environnement</small><strong>{{ norm.environnement }}</strong></div>
                   </div>
-                  <div class="col-4">
-                    <strong>Client :</strong>
-                    <span v-if="facture.client.client_moral">{{ facture.client.client_moral.raison_sociale }}</span>
-                    <span v-if="facture.client.client_physique">{{ facture.client.client_physique.nom }} {{ facture.client.client_physique.prenoms }}</span>
-                    <span v-else>-</span>
+                  <div v-if="!estAvoir" class="mt-3">
+                    <button class="btn btn-danger btn-sm" :disabled="actionEnCours" @click="emettreAvoir">
+                      <span v-if="actionEnCours" class="spinner-border spinner-border-sm me-1"></span>
+                      Émettre une facture d'avoir
+                    </button>
                   </div>
-                  <div class="col-4">
-                    <strong>Exercice :</strong>
-                    <span v-if="facture.exercice">{{ facture.exercice.libelle }}</span>
-                    <span v-else>-</span>
+                  <div v-else class="mt-3">
+                    <span class="badge bg-secondary">Facture annulée — facture d'avoir émise</span>
                   </div>
                 </div>
+              </div>
 
-                <hr />
+              <div v-else-if="norm && norm.statut === 'en_attente'" class="alert alert-warning d-flex justify-content-between align-items-center">
+                <span>Facture soumise à la DGI, en attente de confirmation.</span>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-success btn-sm" :disabled="actionEnCours" @click="confirmer">Confirmer</button>
+                  <button class="btn btn-outline-danger btn-sm" :disabled="actionEnCours" @click="annulerAttente">Annuler la demande</button>
+                </div>
+              </div>
 
-                <h5>Lignes de facture</h5>
+              <div v-else-if="norm" class="alert alert-danger">
+                <strong>Échec de normalisation ({{ norm.statut }})</strong>
+                <div v-if="norm.error_code || norm.error_desc" class="small mt-1">
+                  {{ norm.error_code }} — {{ norm.error_desc }}
+                </div>
+                <button class="btn btn-primary btn-sm mt-2" :disabled="actionEnCours" @click="normaliser">Réessayer</button>
+              </div>
+
+              <div v-else class="alert alert-light border d-flex justify-content-between align-items-center">
+                <span>Aucune normalisation DGI effectuée pour cette facture.</span>
+                <button class="btn btn-primary btn-sm" :disabled="actionEnCours" @click="normaliser">
+                  <span v-if="actionEnCours" class="spinner-border spinner-border-sm me-1"></span>
+                  Normaliser auprès de la DGI
+                </button>
+              </div>
+
+              <!-- Historique -->
+              <div v-if="historique.length > 1" class="mt-4">
+                <h6>Historique des tentatives</h6>
                 <div class="table-responsive">
-                  <table class="table table-bordered">
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Désignation</th>
-                        <th>Qté</th>
-                        <th>Prix HT</th>
-                        <th>Taux TVA</th>
-                        <th>Montant TVA</th>
-                        <th>Montant TTC</th>
-                      </tr>
+                  <table class="table table-sm table-bordered">
+                    <thead class="table-light">
+                      <tr><th>Tentative</th><th>Statut</th><th>Code MECeF</th><th>Compteur</th><th>Date DGI</th></tr>
                     </thead>
                     <tbody>
-                      <tr v-for="(ligne, index) in facture.lignes" :key="ligne.id">
-                        <td>{{ index + 1 }}</td>
-                        <td>{{ ligne.designation }}</td>
-                        <td>{{ ligne.quantite }}</td>
-                        <td>{{ ligne.prix_ht_format }}</td>
-                        <td>{{ ligne.taux_tva }}%</td>
-                        <td>{{ ligne.montant_tva_format }}</td>
-                        <td>{{ ligne.montant_ttc_format }}</td>
-                      </tr>
-                      <tr v-if="facture.lignes.length === 0">
-                        <td colspan="7" class="text-center text-muted">Aucune ligne</td>
+                      <tr v-for="h in historique" :key="h.id">
+                        <td>{{ h.tentative }}</td>
+                        <td><span class="badge" :class="badgeStatut(h.statut)">{{ h.statut }}</span></td>
+                        <td>{{ h.code_meccef_dgi || "-" }}</td>
+                        <td>{{ h.counters || "-" }}</td>
+                        <td>{{ h.dgi_datetime || "-" }}</td>
                       </tr>
                     </tbody>
                   </table>
-                </div>
-
-                <hr />
-
-                <div class="row">
-                  <div class="col-6">
-                    <strong>Montant HT :</strong> {{ facture.montant_ht_format }}
-                  </div>
-                  <div class="col-6">
-                    <strong>Montant TVA :</strong> {{ facture.montant_tva_format }}
-                  </div>
-                </div>
-                <div class="row mt-3">
-                  <div class="col-6">
-                    <strong>Montant TTC :</strong> {{ facture.montant_ttc_format }}
-                  </div>
-                  <div class="col-6">
-                    <strong>Frais de gestion :</strong> {{ facture.frais_gestion_format }}
-                  </div>
-                </div>
-
-                <div v-if="facture.derniereNormalisation" class="mt-4">
-                  <h6>Normalisation DGI</h6>
-                  <div class="row">
-                    <div class="col-4">
-                      <strong>Code MECeF :</strong> {{ facture.derniereNormalisation.code_meccef_dgi || '-' }}
-                    </div>
-                    <div class="col-4">
-                      <strong>Statut :</strong>
-                      <span :class="badgeStatut(facture.derniereNormalisation.statut)">{{ facture.derniereNormalisation.statut }}</span>
-                    </div>
-                    <div class="col-4">
-                      <strong>Date :</strong> {{ formatDate(facture.derniereNormalisation.created_at) }}
-                    </div>
-                  </div>
-                  <div v-if="facture.derniereNormalisation.error_code" class="mt-2 text-danger small">
-                    Erreur : {{ facture.derniereNormalisation.error_code }} - {{ facture.derniereNormalisation.error_desc }}
-                  </div>
-                </div>
-
-                <div v-if="!facture.derniereNormalisation" class="mt-4 text-muted">
-                  <small>Aucune normalisation DGI effectuée.</small>
                 </div>
               </div>
             </div>
@@ -131,10 +205,6 @@
         </div>
       </div>
     </div>
-
-    <nuxt-link :to="`/factures`" class="btn btn-secondary mt-3">
-      <i class="ri-arrow-left-line me-1"></i> Retour à la liste
-    </nuxt-link>
   </div>
 </template>
 
@@ -151,12 +221,42 @@ export default {
       dataToPass: { current: "Détail facture", list: ["Facturation", "Factures"] },
       facture: null,
       loading: true,
+      actionEnCours: false,
     };
+  },
+  computed: {
+    norm() {
+      return this.facture?.derniereNormalisation || null;
+    },
+    historique() {
+      return this.facture?.normalisations || [];
+    },
+    estAvoir() {
+      return this.facture?.titre === "FACTURE D'AVOIR";
+    },
+    badgeTitre() {
+      return {
+        "FACTURE": "bg-primary",
+        "FACTURE NORMALISÉE": "bg-success",
+        "FACTURE D'AVOIR": "bg-secondary",
+      }[this.facture?.titre] || "bg-secondary";
+    },
+    nomClient() {
+      const client = this.facture?.client;
+      if (!client) return "-";
+      return (
+        client.client_moral?.raison_sociale ||
+        `${client.client_physique?.nom || ""} ${client.client_physique?.prenoms || ""}`.trim() ||
+        "-"
+      );
+    },
   },
   mounted() {
     const id = this.$route.query.id || this.$route.params.id;
     if (id) {
       this.chargerFacture(id);
+    } else {
+      this.loading = false;
     }
   },
   methods: {
@@ -171,23 +271,86 @@ export default {
         this.loading = false;
       }
     },
+    recharger() {
+      if (this.facture) this.chargerFacture(this.facture.id);
+    },
+    async normaliser() {
+      await this.executerAction(`/api/factures/${this.facture.id}/normaliser`, "Facture normalisée avec succès.");
+    },
+    async confirmer() {
+      await this.executerAction(`/api/factures/${this.facture.id}/confirmer`, "Facture confirmée auprès de la DGI.");
+    },
+    async annulerAttente() {
+      await this.executerAction(`/api/factures/${this.facture.id}/annuler-attente`, "Demande annulée auprès de la DGI.");
+    },
+    async emettreAvoir() {
+      const confirmation = await Swal.fire({
+        title: "Émettre un avoir ?",
+        text: "Une facture d'avoir sera émise auprès de la DGI et la facture sera annulée.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Oui, émettre l'avoir",
+        cancelButtonText: "Annuler",
+      });
+      if (!confirmation.isConfirmed) return;
+      await this.executerAction(`/api/factures/${this.facture.id}/annuler`, "Facture d'avoir émise avec succès.");
+    },
+    async executerAction(url, succesMessage) {
+      this.actionEnCours = true;
+      try {
+        const { data } = await axios.post(url);
+        const statut = data.data?.statut;
+        if (data.success) {
+          await Swal.fire("Succès!", data.message || succesMessage, "success");
+        } else {
+          await Swal.fire("Information", data.message || "Action terminée.", statut === "confirmee" ? "success" : "warning");
+        }
+      } catch (error) {
+        const message = error.response?.data?.message || "L'opération a échoué.";
+        Swal.fire("Erreur!", message, "error");
+      } finally {
+        this.actionEnCours = false;
+        this.recharger();
+      }
+    },
     formatDate(date) {
       if (!date) return "-";
-      return new Date(date).toLocaleString("fr-FR");
+      return new Date(date).toLocaleDateString("fr-FR");
+    },
+    formatQte(q) {
+      const n = Number(q || 0);
+      return Number.isInteger(n) ? n : new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 3 }).format(n);
+    },
+    formatMontant(montant) {
+      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Number(montant || 0));
+    },
+    libelleModePaiement(mode) {
+      return {
+        "espèce": "Espèces",
+        "virement": "Virement",
+        "chèque": "Chèque",
+        "carte_bancaire": "Carte bancaire",
+        "mobile_money": "Mobile Money",
+        "credit": "Crédit",
+        "autre": "Autre",
+      }[mode] || mode || "-";
+    },
+    statutClasse(statut) {
+      return { emise: "bg-success", annulee: "bg-secondary", brouillon: "bg-warning text-dark" }[statut] || "bg-light text-dark";
     },
     badgeStatut(statut) {
       return {
         confirmee: "bg-success",
         en_attente: "bg-warning text-dark",
         rejetee: "bg-danger",
+        erreur_api: "bg-danger",
+        erreur_reseau: "bg-danger",
         ecart_totaux: "bg-danger",
         annulee: "bg-secondary",
+        expiree: "bg-secondary",
       }[statut] || "bg-light text-dark";
     },
-    async imprimer() {
-      window.print();
-    },
-    async telechargerPDF() {
+    telechargerPDF() {
       if (!this.facture) return;
       window.open(`/api/factures/${this.facture.id}/pdf`, "_blank");
     },

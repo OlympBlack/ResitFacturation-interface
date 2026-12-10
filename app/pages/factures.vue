@@ -20,10 +20,12 @@
                     <th>#</th>
                     <th>Référence</th>
                     <th>Client</th>
+                    <th>Titre</th>
                     <th>Type</th>
                     <th>Date émission</th>
                     <th>Total TTC</th>
-                    <th>Statut</th>
+                    <th>Normalisation</th>
+                    <th>Paiement</th>
                     <th style="width: 150px;">Action</th>
                   </tr>
                 </thead>
@@ -33,11 +35,20 @@
                     <td>{{ facture.reference || "-" }}</td>
                     <td>{{ nomClient(facture) }}</td>
                     <td>
+                      <span class="badge" :class="badgeTitre(facture.titre)">{{ facture.titre || "FACTURE" }}</span>
+                    </td>
+                    <td>
                       <span v-if="facture.typeFacture">{{ facture.typeFacture.libelle }}</span>
                       <span v-else>{{ facture.type_facture?.libelle || "-" }}</span>
                     </td>
                     <td>{{ formatDate(facture.date_emission || facture.created_at) }}</td>
                     <td>{{ formatMontant(facture.montant_ttc || facture.montant_total) }}</td>
+                    <td>
+                      <span v-if="facture.normalisation" class="badge" :class="badgeNormalisation(facture.normalisation.statut)">
+                        {{ facture.normalisation.statut }}
+                      </span>
+                      <span v-else class="badge bg-light text-dark">non normalisée</span>
+                    </td>
                     <td>
                       <span class="badge" :class="badgeStatut(facture.statut_paiement)">
                         {{ libelleStatut(facture.statut_paiement) }}
@@ -56,7 +67,7 @@
                     </td>
                   </tr>
                   <tr v-if="factures.length === 0">
-                    <td colspan="8" class="text-center text-muted py-3">Aucune facture</td>
+                    <td colspan="10" class="text-center text-muted py-3">Aucune facture</td>
                   </tr>
                 </tbody>
               </table>
@@ -115,6 +126,25 @@ export default {
     },
     badgeStatut(statut) {
       return { paye: "bg-success", partiel: "bg-warning text-dark", impaye: "bg-danger" }[statut] || "bg-secondary";
+    },
+    badgeTitre(titre) {
+      return {
+        "FACTURE": "bg-primary",
+        "FACTURE NORMALISÉE": "bg-success",
+        "FACTURE D'AVOIR": "bg-secondary",
+      }[titre] || "bg-primary";
+    },
+    badgeNormalisation(statut) {
+      return {
+        confirmee: "bg-success",
+        en_attente: "bg-warning text-dark",
+        rejetee: "bg-danger",
+        erreur_api: "bg-danger",
+        erreur_reseau: "bg-danger",
+        ecart_totaux: "bg-danger",
+        annulee: "bg-secondary",
+        expiree: "bg-secondary",
+      }[statut] || "bg-light text-dark";
     },
     libelleStatut(statut) {
       return { paye: "Payée", partiel: "Partielle", impaye: "Impayée" }[statut] || statut || "-";

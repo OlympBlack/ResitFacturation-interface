@@ -116,8 +116,8 @@
                       <td>{{ formatDate(f.date_emission) }}</td>
                       <td>{{ formatMontant(f.montant_ttc) }}</td>
                       <td>
-                        <span class="badge" :class="badgeStatut(f.statut_paiement)">
-                          {{ libelleStatut(f.statut_paiement) }}
+                        <span class="badge" :class="badgeStatutFacture(f)">
+                          {{ libelleStatutFacture(f) }}
                         </span>
                       </td>
                       <td class="text-center">
@@ -238,11 +238,28 @@ export default {
       if (!date) return "-";
       return new Date(date).toLocaleDateString("fr-FR");
     },
-    badgeStatut(statut) {
-      return { paye: "bg-success", partiel: "bg-warning text-dark", impaye: "bg-danger" }[statut] || "bg-secondary";
+    statutFacture(facture) {
+      if (facture.titre === "FACTURE D'AVOIR" || facture.statut === "annulee") {
+        return "avoir";
+      }
+      if (facture.normalisation === "confirmee") {
+        return "normalisee";
+      }
+      return "non_normalisee";
     },
-    libelleStatut(statut) {
-      return { paye: "Payée", partiel: "Partielle", impaye: "Impayée" }[statut] || statut || "-";
+    libelleStatutFacture(facture) {
+      return {
+        avoir: "Avoir",
+        normalisee: "Normalisée",
+        non_normalisee: "Non normalisée",
+      }[this.statutFacture(facture)];
+    },
+    badgeStatutFacture(facture) {
+      return {
+        avoir: "bg-secondary",
+        normalisee: "bg-success",
+        non_normalisee: "bg-warning text-dark",
+      }[this.statutFacture(facture)];
     },
   },
 };

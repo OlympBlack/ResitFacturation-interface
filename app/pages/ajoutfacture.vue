@@ -41,19 +41,30 @@
                 </div>
               </div>
 
-              <!-- Ligne 3 : Article / Quantité / TVA -->
+              <!-- Ligne 3 : Article / Prix unitaire / Quantité / TVA -->
               <div class="row g-3 mt-1">
-                <div class="col-md-6">
+                <div class="col-md-5">
                   <label class="form-label">Désignation article <span class="text-danger">*</span></label>
                   <SearchSelect v-model="form.designation_id" :options="articleOptions" placeholder="Rechercher un article..." />
                 </div>
                 <div class="col-md-3">
+                  <label class="form-label">Prix unitaire</label>
+                  <input
+                    type="number"
+                    v-model.number="form.prix_unitaire"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="col-md-2">
                   <label class="form-label">Quantité</label>
                   <input type="number" v-model.number="form.quantite" class="form-control" min="1" step="1" />
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                   <label class="form-label">Taux TVA</label>
-                  <SearchSelect v-model="form.taux_tva" :options="tvaOptions" placeholder="Taux TVA" />
+                  <SearchSelect v-model="form.taux_tva" :options="tvaOptions" placeholder="TVA" />
                 </div>
               </div>
 
@@ -144,6 +155,7 @@ export default {
         type_facture_id: "",
         client: "",
         designation_id: "",
+        prix_unitaire: 0,
         quantite: 1,
         libelle_ligne: "",
         taux_tva: 18,
@@ -190,6 +202,9 @@ export default {
     "form.quantite"() {
       this.recalculer();
     },
+    "form.prix_unitaire"() {
+      this.recalculer();
+    },
     "form.taux_tva"() {
       this.recalculer();
     },
@@ -214,9 +229,12 @@ export default {
     },
     onArticleChange() {
       const article = this.articles.find((a) => a.id === this.form.designation_id);
-      const taux = article ? (article.taux_tva ?? article.groupeFacturation?.taux_tva) : null;
-      if (taux !== null && taux !== undefined) {
-        this.form.taux_tva = Number(taux);
+      if (article) {
+        const taux = article.taux_tva ?? article.groupeFacturation?.taux_tva;
+        if (taux !== null && taux !== undefined) {
+          this.form.taux_tva = Number(taux);
+        }
+        this.form.prix_unitaire = Number(article.montant) || 0;
       }
       this.recalculer();
     },
@@ -228,6 +246,7 @@ export default {
       try {
         const { data } = await axios.post("/api/factures/calcul-montants", {
           designation_id: this.form.designation_id,
+          prix_unitaire: Number(this.form.prix_unitaire) || 0,
           taux_tva: Number(this.form.taux_tva),
           quantite: Number(this.form.quantite) || 1,
         });
@@ -265,6 +284,7 @@ export default {
           client_physique_id: clientType === "physique" ? Number(clientId) : null,
           client_moral_id: clientType === "morale" ? Number(clientId) : null,
           designation_id: this.form.designation_id,
+          prix_unitaire: Number(this.form.prix_unitaire) || 0,
           quantite: Number(this.form.quantite) || 1,
           libelle_ligne: this.form.libelle_ligne,
           taux_tva: Number(this.form.taux_tva),

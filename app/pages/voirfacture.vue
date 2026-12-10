@@ -12,10 +12,10 @@
               <span v-if="facture" class="badge mt-1" :class="badgeTitre">{{ facture.titre }}</span>
             </div>
             <div class="btn-group btn-group-sm">
-              <button class="btn btn-primary" @click="telechargerPDF">
+              <button class="btn btn-gray" @click="telechargerPDF">
                 <i class="ri-download-line me-1"></i> Télécharger PDF
               </button>
-              <nuxt-link to="/factures" class="btn btn-secondary">
+              <nuxt-link to="/factures" class="btn btn-gray">
                 <i class="ri-arrow-left-line me-1"></i> Liste
               </nuxt-link>
             </div>
@@ -357,3 +357,18 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.btn-gray {
+  background-color: #e5e7eb;
+  border-color: #d1d5db;
+  color: #000;
+}
+
+.btn-gray:hover,
+.btn-gray:focus {
+  background-color: #d1d5db;
+  border-color: #9ca3af;
+  color: #000;
+}
+</style>

@@ -50,30 +50,30 @@
           </div>
         </div>
 
-        <!-- Répartition paiement -->
+        <!-- Normalisation des factures -->
         <div class="col-xl-4">
           <div class="card custom-card h-100">
             <div class="card-header">
-              <h5 class="card-title mb-0">Répartition des paiements</h5>
+              <h5 class="card-title mb-0">Normalisation des factures</h5>
             </div>
             <div class="card-body">
               <div class="d-flex justify-content-between mb-3">
-                <span><span class="rf-legend-dot" style="background:#16a34a"></span>Payées</span>
-                <strong>{{ paiement.paye || 0 }}</strong>
+                <span><span class="rf-legend-dot" style="background:#16a34a"></span>Normalisées</span>
+                <strong>{{ normalisations.normalisee || 0 }}</strong>
               </div>
               <div class="d-flex justify-content-between mb-3">
-                <span><span class="rf-legend-dot" style="background:#f59e0b"></span>Partielles</span>
-                <strong>{{ paiement.partiel || 0 }}</strong>
+                <span><span class="rf-legend-dot" style="background:#f59e0b"></span>Non normalisées</span>
+                <strong>{{ normalisations.non_normalisee || 0 }}</strong>
               </div>
               <div class="d-flex justify-content-between mb-4">
-                <span><span class="rf-legend-dot" style="background:#dc3545"></span>Impayées</span>
-                <strong>{{ paiement.impaye || 0 }}</strong>
+                <span><span class="rf-legend-dot" style="background:#6b7280"></span>Avoirs</span>
+                <strong>{{ normalisations.avoir || 0 }}</strong>
               </div>
 
               <div class="progress-stacked" style="height: 12px; display: flex; border-radius: 8px; overflow: hidden;">
-                <div class="progress-bar" :style="`width:${ratio(paiement.paye)}%;background:#16a34a`"></div>
-                <div class="progress-bar" :style="`width:${ratio(paiement.partiel)}%;background:#f59e0b`"></div>
-                <div class="progress-bar" :style="`width:${ratio(paiement.impaye)}%;background:#dc3545`"></div>
+                <div class="progress-bar" :style="`width:${ratio(normalisations.normalisee)}%;background:#16a34a`"></div>
+                <div class="progress-bar" :style="`width:${ratio(normalisations.non_normalisee)}%;background:#f59e0b`"></div>
+                <div class="progress-bar" :style="`width:${ratio(normalisations.avoir)}%;background:#6b7280`"></div>
               </div>
 
               <hr />
@@ -167,7 +167,7 @@ export default {
         articles: 0,
         normalisations: 0,
       },
-      paiement: { paye: 0, partiel: 0, impaye: 0 },
+      normalisations: { normalisee: 0, non_normalisee: 0, avoir: 0 },
       monthly: [],
       recentes: [],
     };
@@ -186,8 +186,12 @@ export default {
     maxMonthly() {
       return Math.max(...this.monthly.map((m) => Number(m.total) || 0), 0);
     },
-    totalPaiement() {
-      return (this.paiement.paye || 0) + (this.paiement.partiel || 0) + (this.paiement.impaye || 0);
+    totalNormalisation() {
+      return (
+        (this.normalisations.normalisee || 0) +
+        (this.normalisations.non_normalisee || 0) +
+        (this.normalisations.avoir || 0)
+      );
     },
   },
   mounted() {
@@ -200,9 +204,9 @@ export default {
         const { data } = await axios.get("/api/dashboard");
         const payload = data.data || {};
         this.totaux = payload.totaux || this.totaux;
-        this.paiement = payload.paiement || this.paiement;
+        this.normalisations = payload.normalisations || this.normalisations;
         this.monthly = payload.monthly || [];
-        this.recentes = payload.recentes || [];
+        this.recentes = (payload.recentes || []).slice(0, 5);
       } catch (error) {
         Swal.fire("Erreur!", "Impossible de charger le tableau de bord.", "error");
       } finally {
@@ -215,8 +219,8 @@ export default {
       return Math.max(Math.round((value / this.maxMonthly) * 100), value > 0 ? 4 : 0);
     },
     ratio(count) {
-      if (!this.totalPaiement) return 0;
-      return Math.round(((Number(count) || 0) / this.totalPaiement) * 100);
+      if (!this.totalNormalisation) return 0;
+      return Math.round(((Number(count) || 0) / this.totalNormalisation) * 100);
     },
     nomClient(facture) {
       const client = facture.client;

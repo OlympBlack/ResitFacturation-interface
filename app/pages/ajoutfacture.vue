@@ -104,12 +104,6 @@
                             placeholder="Rechercher un article..."
                             @update:modelValue="(value) => onArticleChange(ligne, value)"
                           />
-                          <input
-                            type="text"
-                            v-model="ligne.designation"
-                            class="form-control form-control-sm mt-1"
-                            placeholder="Désignation"
-                          />
                         </td>
                         <td>
                           <input

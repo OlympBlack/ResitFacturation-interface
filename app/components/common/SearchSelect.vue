@@ -5,7 +5,7 @@
       :class="{ open: ouvert }"
       @click="activer"
     >
-      <span v-if="!ouvert" class="rf-search-value" :class="{ placeholder: !selectedLabel }">
+      <span v-if="!ouvert" class="rf-search-value" :class="{ 'rf-search-placeholder': !selectedLabel }">
         {{ selectedLabel || placeholder }}
       </span>
       <input

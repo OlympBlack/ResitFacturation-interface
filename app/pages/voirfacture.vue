@@ -12,10 +12,10 @@
               <span v-if="facture" class="badge mt-1" :class="badgeTitre">{{ facture.titre }}</span>
             </div>
             <div class="btn-group btn-group-sm">
-              <button class="btn btn-outline-secondary" @click="telechargerPDF">
+              <button class="btn btn-primary" @click="telechargerPDF">
                 <i class="ri-download-line me-1"></i> Télécharger PDF
               </button>
-              <nuxt-link to="/factures" class="btn btn-outline-secondary">
+              <nuxt-link to="/factures" class="btn btn-secondary">
                 <i class="ri-arrow-left-line me-1"></i> Liste
               </nuxt-link>
             </div>

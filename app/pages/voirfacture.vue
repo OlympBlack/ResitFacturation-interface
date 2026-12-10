@@ -176,7 +176,7 @@
                 <span>Aucune normalisation DGI effectuée pour cette facture.</span>
                 <button class="btn btn-primary btn-sm" :disabled="actionEnCours" @click="normaliser">
                   <span v-if="actionEnCours" class="spinner-border spinner-border-sm me-1"></span>
-                  Normaliser auprès de la DGI
+                  Normaliser
                 </button>
               </div>
 

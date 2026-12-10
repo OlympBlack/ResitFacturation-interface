@@ -1,0 +1,441 @@
+/* =========================================================================
+   ResitFacturation - Styles applicatifs
+   Thème clair "blanc cendré" : fond gris très doux, cartes blanches.
+   Importé en dernier pour surcharger le thème.
+   ========================================================================= */
+
+:root {
+  --rf-app-bg: #eef1f5;
+  --rf-card-bg: #ffffff;
+  --rf-sidebar-bg: #ffffff;
+  --rf-header-bg: #ffffff;
+  --rf-accent: #2563eb;
+  --rf-accent-2: #3b82f6;
+  --rf-text: #1e293b;
+  --rf-muted: #64748b;
+  --rf-border: #e6eaf0;
+
+  /* Palette primaire alignée sur le bleu des sous-menus (#2563eb) */
+  --primary-rgb: 37, 99, 235;
+  --bs-primary-rgb: 37, 99, 235;
+}
+
+/* ---------- Fond général de l'application ---------- */
+body,
+.page {
+  background-color: var(--rf-app-bg) !important;
+}
+
+.main-content.app-content {
+  background-color: var(--rf-app-bg) !important;
+  min-height: calc(100vh - 60px);
+  padding-top: 6px;
+}
+
+/* Cartes blanches détachées du fond cendré */
+.main-content.app-content .card,
+.main-content.app-content .custom-card {
+  background-color: var(--rf-card-bg) !important;
+  border: 1px solid var(--rf-border) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 12px;
+}
+
+/* ---------- En-tête ---------- */
+.app-header {
+  background-color: var(--rf-header-bg) !important;
+  border-bottom: 1px solid var(--rf-border) !important;
+}
+
+.app-header .header-content-right .text-muted,
+.app-header .text-muted {
+  color: var(--rf-muted) !important;
+}
+
+/* ---------- Sidebar ---------- */
+.app-sidebar,
+.app-sidebar .main-sidebar-header {
+  background-color: var(--rf-sidebar-bg) !important;
+  border-inline-end: 1px solid var(--rf-border) !important;
+}
+
+.app-sidebar .main-sidebar {
+  background-color: transparent !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.app-sidebar .main-sidebar,
+.app-sidebar .hor-scroll {
+  overflow-x: hidden !important;
+}
+
+.main-menu .side-menu__item {
+  color: #475569 !important;
+  border-radius: 10px;
+  margin: 3px 10px;
+  padding: 10px 12px;
+  min-width: 0;
+  overflow: hidden;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.main-menu .side-menu__item .side-menu__label,
+.main-menu .side-menu__item .side-menu__icon {
+  color: inherit !important;
+  fill: inherit !important;
+  transition: color 0.18s ease;
+}
+
+.main-menu .side-menu__item .side-menu__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main-menu .side-menu__item:hover {
+  background-color: rgba(37, 99, 235, 0.09) !important;
+  color: #1e293b !important;
+}
+
+.main-menu .side-menu__item:hover .side-menu__label,
+.main-menu .side-menu__item:hover .side-menu__icon {
+  color: #1e293b !important;
+  fill: #1e293b !important;
+}
+
+.main-menu .side-menu__item.active {
+  background-color: var(--rf-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+
+.main-menu .side-menu__item.active .side-menu__label,
+.main-menu .side-menu__item.active .side-menu__icon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Sous-menu déroulant (Paramètres) */
+.rf-has-sub .rf-submenu-toggle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.rf-submenu-arrow {
+  margin-inline-start: auto;
+  font-size: 16px;
+  flex-shrink: 0;
+  color: inherit !important;
+  transition: transform 0.2s ease;
+}
+
+.rf-submenu-arrow.open {
+  transform: rotate(180deg);
+}
+
+.rf-submenu {
+  list-style: none;
+  margin: 2px 0 4px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rf-submenu .slide {
+  padding: 0 !important;
+}
+
+.rf-submenu .side-menu__item {
+  margin: 2px 0 2px 18px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #64748b !important;
+  border-radius: 8px;
+}
+
+.rf-submenu .side-menu__label {
+  font-size: 13px;
+}
+
+.rf-submenu .side-menu__item:hover {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+  color: #000000 !important;
+}
+
+.rf-submenu .side-menu__item:hover .side-menu__label,
+.rf-submenu .side-menu__item:hover .side-menu__icon {
+  color: #000000 !important;
+  fill: #000000 !important;
+}
+
+.rf-submenu .side-menu__item.active {
+  background-color: var(--rf-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+}
+
+.rf-submenu .side-menu__item.active .side-menu__label,
+.rf-submenu .side-menu__item.active .side-menu__icon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.slide__category .category-name {
+  color: #94a3b8 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---------- Titres de page & breadcrumbs ---------- */
+.page-header-breadcrumb .page-title {
+  color: var(--rf-text) !important;
+}
+
+.page-header-breadcrumb .breadcrumb-item,
+.page-header-breadcrumb .breadcrumb-item a {
+  color: var(--rf-muted) !important;
+  text-decoration: none;
+}
+
+.page-header-breadcrumb .breadcrumb-item a:hover {
+  color: var(--rf-accent) !important;
+}
+
+.page-header-breadcrumb .breadcrumb-item.active {
+  color: var(--rf-text) !important;
+}
+
+.page-header-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: #b6c0cc;
+}
+
+/* ---------- Formulaires : hauteurs et alignements homogènes ---------- */
+.form-label {
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.card .form-control,
+.card .form-select,
+.modal .form-control,
+.modal .form-select {
+  height: 42px;
+  border-radius: 8px;
+}
+
+.card textarea.form-control,
+.modal textarea.form-control {
+  height: auto;
+  min-height: 84px;
+}
+
+.input-group-text {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.input-group > .form-select,
+.input-group > .form-control {
+  border-radius: 8px;
+}
+
+/* ---------- Tableau de bord ---------- */
+.rf-kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rf-kpi-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.rf-kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rf-text);
+  line-height: 1.1;
+}
+
+.rf-kpi-label {
+  font-size: 12px;
+  color: var(--rf-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.rf-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 180px;
+  padding: 8px 4px 0;
+}
+
+.rf-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.rf-bar {
+  width: 100%;
+  max-width: 46px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--rf-accent-2), var(--rf-accent));
+  min-height: 3px;
+  transition: height 0.3s ease;
+}
+
+.rf-bar-label {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--rf-muted);
+  font-weight: 600;
+}
+
+.rf-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-inline-end: 6px;
+}
+
+/* ---------- Modale client ---------- */
+.rf-modal .modal-content {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+.rf-modal .modal-header {
+  border-bottom: 1px solid #eef2f7;
+}
+
+.rf-modal .modal-footer {
+  border-top: 1px solid #eef2f7;
+}
+
+/* ---------- Champ de sélection avec recherche ---------- */
+.rf-search-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.rf-search-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  cursor: text;
+  background-color: #ffffff;
+}
+
+.rf-search-control.open {
+  border-color: var(--rf-accent);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.rf-search-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1e293b;
+}
+
+.rf-search-value.placeholder {
+  color: #94a3b8;
+}
+
+.rf-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  color: #1e293b;
+}
+
+.rf-search-arrow {
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: transform 0.18s ease;
+}
+
+.rf-search-arrow.open {
+  transform: rotate(180deg);
+}
+
+.rf-search-menu {
+  position: absolute;
+  z-index: 1070;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background-color: #ffffff;
+  border: 1px solid var(--rf-border);
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+}
+
+.rf-search-option {
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #334155;
+}
+
+.rf-search-option.active {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: #111827;
+}
+
+.rf-search-option.selected {
+  font-weight: 600;
+  color: var(--rf-accent);
+}
+
+.rf-search-empty {
+  padding: 10px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.rf-search-select.disabled .rf-search-control {
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+  opacity: 0.7;
+}

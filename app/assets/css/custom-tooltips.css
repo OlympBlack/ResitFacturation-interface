@@ -1,0 +1,36 @@
+/* ============================================================
+   Tooltip Vuetify — design soft & élégant
+   ============================================================ */
+
+/* Spécificité augmentée pour surcharger tout style existant */
+html body .v-overlay__content.v-tooltip,
+.v-overlay.v-tooltip .v-overlay__content {
+  /* Typographie douce */
+  font-size: 0.82rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.01em !important;
+
+  /* Couleurs pastel / soft */
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #495057 !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+
+  /* Forme généreuse et arrondie */
+  padding: 0.5rem 0.875rem !important;
+  border-radius: 0.625rem !important;
+
+  /* Ombre diffuse très douce */
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 20px -4px rgba(0, 0, 0, 0.08) !important;
+
+  /* Contraintes de taille */
+  max-width: 320px !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+
+  /* Effet glassmorphism léger */
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}

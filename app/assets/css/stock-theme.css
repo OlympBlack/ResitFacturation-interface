@@ -1,0 +1,239 @@
+/* ==========================================================================
+   THÈME HARMONISÉ MODULE STOCK - RÉFÉRENCE SIMULATEUR & PLATEFORME GESCANO
+   ========================================================================== */
+
+/* 1. Police générale de la plateforme (Montserrat) */
+body,
+.page,
+.main-content,
+.card,
+.card-header,
+.card-body,
+.card-footer,
+.card-title,
+.table,
+.table th,
+.table td,
+.form-control,
+.form-select,
+.form-label,
+.form-label-compact,
+.input-group,
+.input-group-text,
+.btn,
+.badge,
+.multiselect,
+.multiselect__input,
+.multiselect__single,
+.multiselect__option,
+.modal-content,
+.modal-header,
+.modal-body,
+.modal-footer {
+  font-family: var(--default-font-family, "Montserrat", sans-serif) !important;
+}
+
+/* 2. Textes visibles et lisibles (Contraste optimal et typographie nette) */
+body,
+.main-content {
+  color: #1e293b;
+}
+
+/* Labels de formulaires bien visibles */
+.form-label,
+label.form-label,
+.form-label-compact {
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  margin-bottom: 0.35rem !important;
+  letter-spacing: 0.2px;
+}
+
+/* Champs de formulaires */
+.form-control,
+.form-select,
+.multiselect__single,
+.multiselect__input {
+  color: #0f172a !important;
+  font-size: 0.85rem !important;
+  border-color: #cbd5e1 !important;
+  border-radius: 6px !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #157e6f !important;
+  box-shadow: 0 0 0 0.15rem rgba(21, 126, 111, 0.2) !important;
+}
+
+.form-control::placeholder,
+.form-select::placeholder,
+.multiselect__placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Textes secondaires rehaussés pour éviter le gris délavé */
+.text-muted,
+small.text-muted {
+  color: #475569 !important;
+}
+
+/* Titres de cartes et sections */
+.card-title {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+.section-title {
+  color: #157e6f !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+/* Labels et valeurs dans les sections d'information */
+.info-item label,
+.info-label {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 0.725rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.info-item p,
+.info-val {
+  color: #0f172a !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  margin-bottom: 0 !important;
+}
+
+/* 3. Suppression des fonds verts délavés (rgba) */
+.info-section,
+.detail-section {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* 4. Tableau épuré, compact et lisible (Aligné sur le simulateur) */
+.table {
+  border-color: #e2e8f0 !important;
+}
+
+.table th {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  padding: 0.55rem 0.75rem !important;
+  border-color: #e2e8f0 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+}
+
+.table td {
+  color: #1e293b !important;
+  font-size: 0.84rem !important;
+  padding: 0.55rem 0.75rem !important;
+  border-color: #e2e8f0 !important;
+  vertical-align: middle !important;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.table tfoot td {
+  padding: 0.5rem 0.75rem !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* 5. Suppression des espaces inutiles et harmonisation des cards */
+.card.custom-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 1rem !important;
+}
+
+.card.custom-card .card-header {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 0.65rem 1rem !important;
+}
+
+/* Suppression des marges parasites dans les en-têtes */
+.card-header .ms-auto .mb-3,
+.card-header .ms-auto .d-flex.mb-3 {
+  margin-bottom: 0 !important;
+}
+
+.card-header .row.mt-4 {
+  margin-top: 0.65rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.card.custom-card .card-body {
+  padding: 0.85rem 1rem !important;
+}
+
+.card.custom-card .card-body.p-0 {
+  padding: 0 !important;
+}
+
+/* Réduction des gros paddings internes */
+.card.custom-card .card-body .p-4 {
+  padding: 0.85rem 1rem !important;
+}
+
+.card.custom-card .card-body .mb-4 {
+  margin-bottom: 0.75rem !important;
+}
+
+.card.custom-card .card-body .mt-4 {
+  margin-top: 0.75rem !important;
+}
+
+.card.custom-card .card-footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid #e2e8f0 !important;
+  padding: 0.65rem 1rem !important;
+}
+
+/* Boutons compacts et nets */
+.btn-sm {
+  font-size: 0.8rem !important;
+  padding: 0.35rem 0.75rem !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
+
+/* Pagination identique au simulateur */
+.pagination-style-1 .page-item.active .page-link {
+  background-color: #157e6f !important;
+  border-color: #157e6f !important;
+  color: white !important;
+}
+
+.pagination-style-1 .page-link {
+  color: #157e6f !important;
+  border: 1px solid #dee2e6 !important;
+  margin: 0 2px !important;
+  font-size: 0.8rem !important;
+  padding: 0.35rem 0.65rem !important;
+}
+
+.pagination-style-1 .page-link:hover {
+  background-color: #f8f9fa !important;
+}
+
+.pagination-style-1 .page-item.disabled .page-link {
+  color: #94a3b8 !important;
+  background-color: #f8f9fa !important;
+}

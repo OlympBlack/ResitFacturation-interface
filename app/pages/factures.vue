@@ -1,0 +1,124 @@
+<template>
+  <div>
+    <PageHeader :propData="dataToPass" />
+    <br />
+
+    <div class="row">
+      <div class="col-xl-12">
+        <div class="card custom-card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h4 class="card-title mb-0">Liste des factures</h4>
+            <nuxt-link to="/ajoutfacture" class="btn btn-primary btn-sm">
+              <i class="ri-add-line me-1"></i> Nouvelle facture
+            </nuxt-link>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered text-nowrap">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Référence</th>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>Date émission</th>
+                    <th>Total TTC</th>
+                    <th>Statut</th>
+                    <th style="width: 150px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(facture, index) in factures" :key="facture.id">
+                    <td>{{ index + 1 }}</td>
+                    <td>{{ facture.reference || "-" }}</td>
+                    <td>{{ nomClient(facture) }}</td>
+                    <td>
+                      <span v-if="facture.typeFacture">{{ facture.typeFacture.libelle }}</span>
+                      <span v-else>{{ facture.type_facture?.libelle || "-" }}</span>
+                    </td>
+                    <td>{{ formatDate(facture.date_emission || facture.created_at) }}</td>
+                    <td>{{ formatMontant(facture.montant_ttc || facture.montant_total) }}</td>
+                    <td>
+                      <span class="badge" :class="badgeStatut(facture.statut_paiement)">
+                        {{ libelleStatut(facture.statut_paiement) }}
+                      </span>
+                    </td>
+                    <td class="text-center">
+                      <nuxt-link
+                        :to="`/voirfacture?id=${facture.id}`"
+                        class="badge bg-primary d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
+                        style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
+                        title="Voir la facture"
+                        v-tooltip="'Voir la facture'"
+                      >
+                        <i class="ri-eye-line fs-14"></i>
+                      </nuxt-link>
+                    </td>
+                  </tr>
+                  <tr v-if="factures.length === 0">
+                    <td colspan="8" class="text-center text-muted py-3">Aucune facture</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import PageHeader from "@/components/common/pageheader.vue";
+import axios from "axios";
+import Swal from "sweetalert2";
+
+export default {
+  name: "Factures",
+  components: { PageHeader },
+  data() {
+    return {
+      dataToPass: { current: "Factures", list: ["Facturation", "Factures"] },
+      factures: [],
+    };
+  },
+  mounted() {
+    this.charger();
+  },
+  methods: {
+    async charger() {
+      try {
+        const { data } = await axios.get("/api/factures");
+        this.factures = data.data?.data || data.data || [];
+      } catch (error) {
+        Swal.fire("Erreur!", "Impossible de charger les factures.", "error");
+      }
+    },
+    nomClient(facture) {
+      const client = facture.client;
+      if (!client) return "-";
+      return (
+        client.client_moral?.raison_sociale ||
+        `${client.client_physique?.nom || ""} ${client.client_physique?.prenoms || ""}`.trim() ||
+        client.ifu ||
+        "-"
+      );
+    },
+    formatMontant(montant) {
+      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(
+        Number(montant || 0)
+      );
+    },
+    formatDate(date) {
+      if (!date) return "-";
+      return new Date(date).toLocaleDateString("fr-FR");
+    },
+    badgeStatut(statut) {
+      return { paye: "bg-success", partiel: "bg-warning text-dark", impaye: "bg-danger" }[statut] || "bg-secondary";
+    },
+    libelleStatut(statut) {
+      return { paye: "Payée", partiel: "Partielle", impaye: "Impayée" }[statut] || statut || "-";
+    },
+  },
+};
+</script>

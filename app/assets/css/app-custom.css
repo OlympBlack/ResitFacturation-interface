@@ -394,11 +394,8 @@ body,
 }
 
 .rf-search-menu {
-  position: absolute;
-  z-index: 1070;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
+  position: fixed;
+  z-index: 2000;
   max-height: 240px;
   overflow-y: auto;
   margin: 0;

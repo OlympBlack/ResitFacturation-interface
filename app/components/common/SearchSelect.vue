@@ -1,6 +1,7 @@
 <template>
   <div class="rf-search-select" ref="racine" :class="{ disabled }">
     <div
+      ref="control"
       class="rf-search-control form-control"
       :class="{ open: ouvert }"
       @mousedown="onControlMouseDown"
@@ -27,19 +28,21 @@
       <i class="ri-arrow-down-s-line rf-search-arrow" :class="{ open: ouvert }"></i>
     </div>
 
-    <ul v-if="ouvert" class="rf-search-menu">
-      <li
-        v-for="(opt, index) in filtered"
-        :key="opt.value"
-        class="rf-search-option"
-        :class="{ active: index === indexActif, selected: estSelectionne(opt) }"
-        @mousedown.prevent="selectionner(opt)"
-        @mouseenter="indexActif = index"
-      >
-        {{ opt.label }}
-      </li>
-      <li v-if="filtered.length === 0" class="rf-search-empty">Aucun résultat</li>
-    </ul>
+    <Teleport to="body">
+      <ul v-if="ouvert" ref="menu" class="rf-search-menu" :style="menuStyle">
+        <li
+          v-for="(opt, index) in filtered"
+          :key="opt.value"
+          class="rf-search-option"
+          :class="{ active: index === indexActif, selected: estSelectionne(opt) }"
+          @mousedown.prevent="selectionner(opt)"
+          @mouseenter="indexActif = index"
+        >
+          {{ opt.label }}
+        </li>
+        <li v-if="filtered.length === 0" class="rf-search-empty">Aucun résultat</li>
+      </ul>
+    </Teleport>
   </div>
 </template>
 
@@ -58,6 +61,7 @@ export default {
       ouvert: false,
       recherche: "",
       indexActif: -1,
+      menuStyle: {},
     };
   },
   computed: {
@@ -77,9 +81,13 @@ export default {
   },
   mounted() {
     document.addEventListener("click", this.onDocumentClick);
+    window.addEventListener("resize", this.positionnerMenu);
+    window.addEventListener("scroll", this.positionnerMenu, true);
   },
   beforeUnmount() {
     document.removeEventListener("click", this.onDocumentClick);
+    window.removeEventListener("resize", this.positionnerMenu);
+    window.removeEventListener("scroll", this.positionnerMenu, true);
   },
   methods: {
     estEgal(a, b) {
@@ -106,8 +114,28 @@ export default {
       this.recherche = "";
       this.indexActif = -1;
       this.$nextTick(() => {
+        this.positionnerMenu();
         this.$refs.input?.focus();
       });
+    },
+    positionnerMenu() {
+      if (!this.ouvert) {
+        return;
+      }
+      const control = this.$refs.control;
+      if (!control) {
+        return;
+      }
+      const rect = control.getBoundingClientRect();
+      const espaceSous = window.innerHeight - rect.bottom;
+      const ouvrirAuDessus = espaceSous < 240 && rect.top > espaceSous;
+      this.menuStyle = {
+        position: "fixed",
+        left: `${rect.left}px`,
+        width: `${rect.width}px`,
+        top: ouvrirAuDessus ? "auto" : `${rect.bottom + 4}px`,
+        bottom: ouvrirAuDessus ? `${window.innerHeight - rect.top + 4}px` : "auto",
+      };
     },
     fermer() {
       this.ouvert = false;

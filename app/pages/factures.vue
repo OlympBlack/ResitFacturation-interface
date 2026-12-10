@@ -55,15 +55,37 @@
                       </span>
                     </td>
                     <td class="text-center">
-                      <nuxt-link
-                        :to="`/voirfacture?id=${facture.id}`"
-                        class="badge bg-primary d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
-                        style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
-                        title="Voir la facture"
-                        v-tooltip="'Voir la facture'"
-                      >
-                        <i class="ri-eye-line fs-14"></i>
-                      </nuxt-link>
+                      <div class="d-inline-flex gap-1 align-items-center justify-content-center">
+                        <nuxt-link
+                          :to="`/voirfacture?id=${facture.id}`"
+                          class="badge bg-primary d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
+                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
+                          title="Voir la facture"
+                          v-tooltip="'Voir la facture'"
+                        >
+                          <i class="ri-eye-line fs-14"></i>
+                        </nuxt-link>
+                        <button
+                          type="button"
+                          class="badge bg-secondary d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
+                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
+                          title="Télécharger le PDF"
+                          v-tooltip="'Télécharger le PDF'"
+                          @click="telechargerPDF(facture)"
+                        >
+                          <i class="ri-download-line fs-14"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="badge bg-danger d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
+                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
+                          title="Supprimer la facture"
+                          v-tooltip="'Supprimer la facture'"
+                          @click="supprimer(facture)"
+                        >
+                          <i class="ri-delete-bin-line fs-14"></i>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                   <tr v-if="factures.length === 0">
@@ -148,6 +170,30 @@ export default {
     },
     libelleStatut(statut) {
       return { paye: "Payée", partiel: "Partielle", impaye: "Impayée" }[statut] || statut || "-";
+    },
+    telechargerPDF(facture) {
+      if (!facture) return;
+      window.open(`/api/factures/${facture.id}/pdf`, "_blank");
+    },
+    async supprimer(facture) {
+      const confirmation = await Swal.fire({
+        title: "Confirmer la suppression ?",
+        text: `Voulez-vous supprimer la facture "${facture.reference || facture.id}" ?`,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Oui, supprimer",
+        cancelButtonText: "Annuler",
+        confirmButtonColor: "#d33",
+      });
+      if (!confirmation.isConfirmed) return;
+
+      try {
+        await axios.delete(`/api/factures/${facture.id}`);
+        Swal.fire("Supprimé !", "La facture a été supprimée.", "success");
+        await this.charger();
+      } catch (error) {
+        Swal.fire("Erreur", "Impossible de supprimer la facture.", "error");
+      }
     },
   },
 };

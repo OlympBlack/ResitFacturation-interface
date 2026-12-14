@@ -3,6 +3,7 @@
     <div class="main-sidebar-header">
       <NuxtLink to="/dashboard" class="header-logo">
         <img src="/images/brand-logos/Logo-crop.png" alt="ResitFacturation" class="rf-logo" />
+        <img src="/images/brand-logos/favicon.png" alt="ResitFacturation" class="rf-logo-mini" />
       </NuxtLink>
     </div>
     <div class="main-sidebar" id="sidebar-scroll">
@@ -19,6 +20,8 @@
                 :to="item.path"
                 class="side-menu__item"
                 :class="{ active: isActive(item.path) }"
+                :title="item.title"
+                @click="closeMobileSidebar"
               >
                 <i :class="`${item.icon} side-menu__icon`"></i>
                 <span class="side-menu__label">{{ item.title }}</span>
@@ -30,6 +33,7 @@
                 href="#"
                 class="side-menu__item rf-submenu-toggle"
                 :class="{ active: isParamActive }"
+                title="Paramètres"
                 @click.prevent="toggleParametres"
               >
                 <i class="ri-settings-3-line side-menu__icon"></i>
@@ -42,6 +46,8 @@
                     :to="item.path"
                     class="side-menu__item"
                     :class="{ active: isActive(item.path) }"
+                    :title="item.title"
+                    @click="closeMobileSidebar"
                   >
                     <i :class="`${item.icon} side-menu__icon`"></i>
                     <span class="side-menu__label">{{ item.title }}</span>
@@ -80,12 +86,48 @@ export default {
       return this.parametres.some((item) => item.path === this.$route.path);
     },
   },
+  watch: {
+    "$route.path"() {
+      if (this.isParamActive) {
+        this.parametresOuvert = true;
+      }
+      this.closeMobileSidebar();
+    },
+  },
+  mounted() {
+    if (this.isParamActive) {
+      this.parametresOuvert = true;
+    }
+  },
   methods: {
     isActive(path) {
-      return this.$route.path === path;
+      const current = this.$route.path;
+      if (path === "/dashboard") {
+        return current === "/dashboard" || current === "/";
+      }
+      if (path === "/factures") {
+        return (
+          current === "/factures" ||
+          current.startsWith("/voirfacture") ||
+          current.startsWith("/ajoutfacture")
+        );
+      }
+      return current === path;
     },
     toggleParametres() {
+      if (typeof document !== "undefined" && document.body.classList.contains("rf-sidebar-collapsed")) {
+        document.body.classList.remove("rf-sidebar-collapsed");
+        localStorage.setItem("rf_sidebar_collapsed", "false");
+        window.dispatchEvent(new CustomEvent("rf-sidebar-state"));
+        this.parametresOuvert = true;
+        return;
+      }
       this.parametresOuvert = !this.parametresOuvert;
+    },
+    closeMobileSidebar() {
+      if (typeof document !== "undefined") {
+        document.body.classList.remove("rf-sidebar-mobile-open");
+      }
     },
   },
 };

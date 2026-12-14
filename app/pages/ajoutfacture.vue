@@ -16,11 +16,11 @@
             <form @submit.prevent="creerFacture">
               <!-- Type / Client / Date / Mode de paiement -->
               <div class="row g-3">
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                   <label class="form-label">Type de facture <span class="text-danger">*</span></label>
                   <SearchSelect v-model="form.type_facture_id" :options="typeOptions" placeholder="Rechercher un type..." />
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-sm-6 col-lg-4">
                   <label class="form-label">Client <span class="text-danger">*</span></label>
                   <div class="d-flex gap-2">
                     <SearchSelect
@@ -39,18 +39,18 @@
                     </button>
                   </div>
                 </div>
-                <div class="col-md-2">
+                <div class="col-12 col-sm-6 col-lg-2">
                   <label class="form-label">Date d'émission</label>
                   <input type="date" v-model="form.date_emission" class="form-control" />
                 </div>
-                <div class="col-md-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                   <label class="form-label">Mode de paiement</label>
                   <select v-model="form.mode_paiement" class="form-select">
                     <option v-for="m in modePaiementOptions" :key="m.value" :value="m.value">{{ m.label }}</option>
                   </select>
                 </div>
 
-                <div class="col-md-8">
+                <div class="col-12 col-md-7 col-lg-8">
                   <label class="form-label">Intitulé</label>
                   <input
                     type="text"
@@ -59,7 +59,7 @@
                     placeholder="Intitulé de la facture"
                   />
                 </div>
-                <div class="col-md-4">
+                <div class="col-12 col-md-5 col-lg-4">
                   <label class="form-label">Type AIB</label>
                   <select v-model="form.type_aib_id" class="form-select" @change="onTypeAibChange">
                     <option :value="null">-- Aucun AIB --</option>
@@ -75,7 +75,7 @@
 
               <!-- Lignes de facture -->
               <div class="mt-4">
-                <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                   <label class="form-label mb-0">Lignes de facture</label>
                   <button type="button" class="btn btn-sm btn-primary" @click="ajouterLigne">
                     <i class="ri-add-line me-1"></i> Ajouter un produit ou service
@@ -158,7 +158,7 @@
 
               <!-- Résumé -->
               <div class="row justify-content-end mt-3">
-                <div class="col-md-5">
+                <div class="col-12 col-md-7 col-lg-5">
                   <div class="card mb-0">
                     <div class="card-body py-3">
                       <div class="d-flex justify-content-between py-1">
@@ -182,7 +182,7 @@
                 </div>
               </div>
 
-              <div class="d-flex justify-content-end gap-2 mt-4">
+              <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
                 <button type="button" class="btn btn-secondary" @click="annuler">Annuler</button>
                 <button type="submit" class="btn btn-primary" :disabled="saving">
                   <span v-if="saving" class="spinner-border spinner-border-sm me-1"></span>

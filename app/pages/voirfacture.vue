@@ -30,41 +30,41 @@
             <div v-else>
               <!-- Infos générales -->
               <div class="row g-3 mb-3">
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Référence</small>
-                  <strong>{{ facture.reference }}</strong>
+                  <strong class="text-break">{{ facture.reference }}</strong>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Date d'émission</small>
                   <strong>{{ formatDate(facture.date_emission || facture.created_at) }}</strong>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Type</small>
                   <strong v-if="facture.typeFacture">{{ facture.typeFacture.code }} - {{ facture.typeFacture.libelle }}</strong>
                   <strong v-else>-</strong>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Client</small>
-                  <strong>{{ nomClient }}</strong>
+                  <strong class="text-break">{{ nomClient }}</strong>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Mode de paiement</small>
                   <strong>{{ libelleModePaiement(facture.mode_paiement) }}</strong>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Statut</small>
                   <span class="badge" :class="statutClasse(facture.statut)">{{ facture.statut }}</span>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Type AIB</small>
                   <strong v-if="facture.typeAib">{{ facture.typeAib.libelle }} ({{ facture.taux_aib }}%)</strong>
                   <strong v-else>Aucun</strong>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-4 col-lg-3">
                   <small class="text-muted d-block">Intitulé</small>
-                  <strong>{{ facture.objet || "-" }}</strong>
+                  <strong class="text-break">{{ facture.objet || "-" }}</strong>
                 </div>
-                <div v-if="facture.reference_origine" class="col-md-12">
+                <div v-if="facture.reference_origine" class="col-12">
                   <small class="text-muted d-block">Référence d'origine (avoir)</small>
                   <strong>{{ facture.reference_origine }}</strong>
                 </div>
@@ -108,7 +108,7 @@
 
               <!-- Totaux -->
               <div class="row justify-content-end mt-3">
-                <div class="col-md-5">
+                <div class="col-12 col-md-7 col-lg-5">
                   <div class="card mb-0">
                     <div class="card-body py-3">
                       <div class="d-flex justify-content-between py-1">
@@ -133,21 +133,21 @@
               <h5>Normalisation DGI (e-MCF)</h5>
 
               <div v-if="norm && norm.statut === 'confirmee'" class="row g-3 align-items-center">
-                <div class="col-md-3 text-center">
+                <div class="col-12 col-md-4 col-lg-3 text-center">
                   <img v-if="norm.qr_svg" :src="norm.qr_svg" alt="QR Code DGI" width="140" height="140" class="border rounded p-1" />
                 </div>
-                <div class="col-md-9">
+                <div class="col-12 col-md-8 col-lg-9">
                   <div class="row g-2">
-                    <div class="col-md-6"><small class="text-muted d-block">Code MECeF/DGI</small><strong>{{ norm.code_meccef_dgi }}</strong></div>
-                    <div class="col-md-3"><small class="text-muted d-block">NIM</small><strong>{{ norm.e_mcf_nim }}</strong></div>
-                    <div class="col-md-3"><small class="text-muted d-block">Compteur</small><strong>{{ norm.counters }}</strong></div>
-                    <div class="col-md-6"><small class="text-muted d-block">Date/heure DGI</small><strong>{{ norm.dgi_datetime }}</strong></div>
-                    <div class="col-md-6"><small class="text-muted d-block">Environnement</small><strong>{{ norm.environnement }}</strong></div>
+                    <div class="col-12 col-sm-6"><small class="text-muted d-block">Code MECeF/DGI</small><strong class="text-break">{{ norm.code_meccef_dgi }}</strong></div>
+                    <div class="col-6 col-sm-3"><small class="text-muted d-block">NIM</small><strong>{{ norm.e_mcf_nim }}</strong></div>
+                    <div class="col-6 col-sm-3"><small class="text-muted d-block">Compteur</small><strong>{{ norm.counters }}</strong></div>
+                    <div class="col-12 col-sm-6"><small class="text-muted d-block">Date/heure DGI</small><strong>{{ norm.dgi_datetime }}</strong></div>
+                    <div class="col-12 col-sm-6"><small class="text-muted d-block">Environnement</small><strong>{{ norm.environnement }}</strong></div>
                   </div>
                   <div v-if="!estAvoir" class="mt-3">
                     <button class="btn btn-danger btn-sm" :disabled="actionEnCours" @click="emettreAvoir">
                       <span v-if="actionEnCours" class="spinner-border spinner-border-sm me-1"></span>
-                      Émettre une facture d'avoir
+                      Annuler la normalisation
                     </button>
                   </div>
                   <div v-else class="mt-3">
@@ -156,7 +156,7 @@
                 </div>
               </div>
 
-              <div v-else-if="norm && norm.statut === 'en_attente'" class="alert alert-warning d-flex justify-content-between align-items-center">
+              <div v-else-if="norm && norm.statut === 'en_attente'" class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <span>Facture soumise à la DGI, en attente de confirmation.</span>
                 <div class="d-flex gap-2">
                   <button class="btn btn-success btn-sm" :disabled="actionEnCours" @click="confirmer">Confirmer</button>
@@ -285,15 +285,15 @@ export default {
     },
     async emettreAvoir() {
       const confirmation = await Swal.fire({
-        title: "Émettre un avoir ?",
-        text: "Une facture d'avoir sera émise auprès de la DGI et la facture sera annulée.",
+        title: "Annuler la normalisation ?",
+        text: "Une facture d'avoir sera émise auprès de la DGI et la normalisation sera annulée.",
         icon: "warning",
         showCancelButton: true,
-        confirmButtonText: "Oui, émettre l'avoir",
-        cancelButtonText: "Annuler",
+        confirmButtonText: "Oui, annuler la normalisation",
+        cancelButtonText: "Fermer",
       });
       if (!confirmation.isConfirmed) return;
-      await this.executerAction(`/api/factures/${this.facture.id}/annuler`, "Facture d'avoir émise avec succès.");
+      await this.executerAction(`/api/factures/${this.facture.id}/annuler`, "Normalisation annulée avec succès.");
     },
     async executerAction(url, succesMessage) {
       this.actionEnCours = true;
@@ -322,7 +322,11 @@ export default {
       return Number.isInteger(n) ? n : new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 3 }).format(n);
     },
     formatMontant(montant) {
-      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Number(montant || 0));
+      let valeur = Number(montant || 0);
+      if (this.estAvoir && valeur > 0) {
+        valeur = -valeur;
+      }
+      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(valeur);
     },
     libelleModePaiement(mode) {
       return {

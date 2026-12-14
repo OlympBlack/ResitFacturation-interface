@@ -65,28 +65,6 @@
                           <i class="ri-download-line fs-14"></i>
                         </button>
                         <button
-                          v-if="statutFacture(facture) === 'non_normalisee'"
-                          type="button"
-                          class="badge bg-warning text-dark d-inline-flex align-items-center justify-content-center p-2 border-0 shadow-sm"
-                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
-                          title="Normaliser la facture"
-                          v-tooltip="'Normaliser la facture'"
-                          @click="normaliser(facture)"
-                        >
-                          <i class="ri-shield-check-line fs-14"></i>
-                        </button>
-                        <button
-                          v-if="statutFacture(facture) === 'normalisee'"
-                          type="button"
-                          class="badge bg-warning text-dark d-inline-flex align-items-center justify-content-center p-2 border-0 shadow-sm"
-                          style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
-                          title="Annuler la normalisation"
-                          v-tooltip="'Annuler la normalisation'"
-                          @click="annulerNormalisation(facture)"
-                        >
-                          <i class="ri-shield-cross-line fs-14"></i>
-                        </button>
-                        <button
                           type="button"
                           class="badge bg-danger d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
                           style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"

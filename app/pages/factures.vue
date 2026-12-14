@@ -155,7 +155,7 @@ export default {
       return {
         avoir: "bg-secondary",
         normalisee: "bg-success",
-        non_normalisee: "bg-warning text-dark",
+        non_normalisee: "bg-warning text-white",
       }[this.statutFacture(facture)];
     },
     async normaliser(facture) {

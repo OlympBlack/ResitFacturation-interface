@@ -2,8 +2,8 @@
   <aside class="app-sidebar sticky" id="sidebar">
     <div class="main-sidebar-header">
       <NuxtLink to="/dashboard" class="header-logo">
-        <img src="/images/brand-logos/Logo-crop.png" alt="ResitFacturation" class="rf-logo" />
-        <img src="/images/brand-logos/favicon.png" alt="ResitFacturation" class="rf-logo-mini" />
+        <img src="/images/brand-logos/Logo-white.png" alt="ResitFacturation" class="rf-logo" />
+        <img src="/images/brand-logos/favicon-white.png" alt="ResitFacturation" class="rf-logo-mini" />
       </NuxtLink>
     </div>
     <div class="main-sidebar" id="sidebar-scroll">
@@ -29,18 +29,7 @@
             </li>
 
             <li class="slide rf-has-sub" :class="{ 'rf-active': isParamActive }">
-              <a
-                href="#"
-                class="side-menu__item rf-submenu-toggle"
-                :class="{ active: isParamActive }"
-                title="Paramètres"
-                @click.prevent="toggleParametres"
-              >
-                <i class="ri-settings-3-line side-menu__icon"></i>
-                <span class="side-menu__label">Paramètres</span>
-                <i class="ri-arrow-down-s-line rf-submenu-arrow" :class="{ open: parametresOuvert }"></i>
-              </a>
-              <ul class="rf-submenu" v-show="parametresOuvert">
+              <ul class="rf-submenu rf-submenu-up" v-show="parametresOuvert">
                 <li v-for="item in parametres" :key="item.path" class="slide">
                   <NuxtLink
                     :to="item.path"
@@ -54,6 +43,17 @@
                   </NuxtLink>
                 </li>
               </ul>
+              <a
+                href="#"
+                class="side-menu__item rf-submenu-toggle"
+                :class="{ active: isParamActive }"
+                title="Paramètres"
+                @click.prevent="toggleParametres"
+              >
+                <i class="ri-settings-3-line side-menu__icon"></i>
+                <span class="side-menu__label">Paramètres</span>
+                <i class="ri-arrow-up-s-line rf-submenu-arrow" :class="{ open: parametresOuvert }"></i>
+              </a>
             </li>
           </ul>
         </nav>

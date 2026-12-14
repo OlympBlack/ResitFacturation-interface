@@ -72,10 +72,10 @@ body,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(255, 255, 255, 0.96);
-  padding: 5px 12px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
   max-width: 100%;
   transition: padding 0.22s ease;
 }
@@ -89,8 +89,30 @@ body,
 
 .app-sidebar .main-sidebar {
   background-color: transparent !important;
+  height: calc(100vh - 3.75rem) !important;
+  display: flex;
+  flex-direction: column;
   overflow-x: hidden !important;
   overflow-y: auto !important;
+}
+
+.app-sidebar .hor-scroll,
+.app-sidebar .main-menu-container {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.app-sidebar .main-menu {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+.app-sidebar .main-menu .rf-has-sub {
+  margin-top: auto;
 }
 
 .app-sidebar .main-sidebar::-webkit-scrollbar {

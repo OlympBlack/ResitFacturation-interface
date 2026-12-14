@@ -250,6 +250,10 @@ body,
 
 .rf-submenu .side-menu__label {
   font-size: 13px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.3;
 }
 
 .rf-submenu .side-menu__item:hover {

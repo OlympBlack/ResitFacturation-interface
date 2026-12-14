@@ -175,7 +175,7 @@
                       </div>
                       <div class="d-flex justify-content-between py-1 border-top mt-1 pt-2 fw-bold">
                         <span>Total TTC</span>
-                        <span>{{ formatMontant(resume.montant_ttc) }}</span>
+                        <span>{{ formatMontant(resume.montant_total) }}</span>
                       </div>
                     </div>
                   </div>
@@ -277,7 +277,11 @@ export default {
         },
         { montant_ht: 0, tva: 0, montant_ttc: 0 }
       );
-      totaux.montant_aib = this.arrondir((totaux.montant_ttc * (Number(this.form.taux_aib) || 0)) / 100);
+      totaux.montant_aib =
+        (Number(this.form.taux_aib) || 0) > 0
+          ? Math.round((totaux.montant_ht * (Number(this.form.taux_aib) || 0)) / 100)
+          : 0;
+      totaux.montant_total = this.arrondir(totaux.montant_ttc + totaux.montant_aib);
       return totaux;
     },
   },

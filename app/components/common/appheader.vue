@@ -23,9 +23,6 @@
         </div>
       </div>
       <div class="header-content-right d-flex align-items-center gap-3">
-        <div class="header-element d-none d-md-flex align-items-center">
-          <span class="text-muted small">Facturation normalisée DGI</span>
-        </div>
         <div v-if="userName" class="header-element d-none d-sm-flex align-items-center gap-2">
           <span class="badge bg-primary-transparent text-primary fw-semibold px-2 py-1">
             <i class="ri-user-line me-1"></i>{{ userName }}

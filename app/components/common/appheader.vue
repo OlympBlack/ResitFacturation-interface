@@ -22,9 +22,25 @@
           </a>
         </div>
       </div>
-      <div class="header-content-right">
-        <div class="header-element d-none d-sm-flex align-items-center">
+      <div class="header-content-right d-flex align-items-center gap-3">
+        <div class="header-element d-none d-md-flex align-items-center">
           <span class="text-muted small">Facturation normalisée DGI</span>
+        </div>
+        <div v-if="userName" class="header-element d-none d-sm-flex align-items-center gap-2">
+          <span class="badge bg-primary-transparent text-primary fw-semibold px-2 py-1">
+            <i class="ri-user-line me-1"></i>{{ userName }}
+          </span>
+        </div>
+        <div class="header-element">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
+            title="Déconnexion"
+            @click="seDeconnecter"
+          >
+            <i class="ri-logout-box-r-line"></i>
+            <span class="d-none d-sm-inline">Déconnexion</span>
+          </button>
         </div>
       </div>
     </div>
@@ -32,11 +48,14 @@
 </template>
 
 <script>
+import axios from "axios";
+
 export default {
   name: "AppHeader",
   data() {
     return {
       isCollapsed: false,
+      userName: "",
     };
   },
   mounted() {
@@ -46,6 +65,10 @@ export default {
         document.body.classList.add("rf-sidebar-collapsed");
         this.isCollapsed = true;
       }
+      try {
+        const user = JSON.parse(localStorage.getItem("rf_auth_user") || "{}");
+        this.userName = user?.name || user?.email || "";
+      } catch (e) {}
       window.addEventListener("rf-sidebar-state", this.syncSidebarState);
     }
   },
@@ -67,6 +90,16 @@ export default {
       const collapsed = document.body.classList.toggle("rf-sidebar-collapsed");
       this.isCollapsed = collapsed;
       localStorage.setItem("rf_sidebar_collapsed", String(collapsed));
+    },
+    async seDeconnecter() {
+      try {
+        await axios.post("/api/auth/logout");
+      } catch (e) {}
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("rf_auth_token");
+        localStorage.removeItem("rf_auth_user");
+      }
+      await this.$router.replace("/login");
     },
   },
 };

@@ -173,7 +173,7 @@
               </div>
 
               <div v-else class="alert alert-light border d-flex justify-content-between align-items-center">
-                <span>Aucune normalisation DGI effectuée pour cette facture.</span>
+                <span>Aucune normalisation effectuée pour cette facture.</span>
                 <button class="btn btn-primary btn-sm" :disabled="actionEnCours" @click="normaliser">
                   <span v-if="actionEnCours" class="spinner-border spinner-border-sm me-1"></span>
                   Normaliser
@@ -356,7 +356,9 @@ export default {
     },
     telechargerPDF() {
       if (!this.facture) return;
-      window.open(`/api/factures/${this.facture.id}/pdf`, "_blank");
+      const token = typeof window !== "undefined" ? localStorage.getItem("rf_auth_token") : "";
+      const query = token ? `?token=${encodeURIComponent(token)}` : "";
+      window.open(`/api/factures/${this.facture.id}/pdf${query}`, "_blank");
     },
   },
 };

@@ -200,7 +200,9 @@ export default {
     },
     telechargerPDF(facture) {
       if (!facture) return;
-      window.open(`/api/factures/${facture.id}/pdf`, "_blank");
+      const token = typeof window !== "undefined" ? localStorage.getItem("rf_auth_token") : "";
+      const query = token ? `?token=${encodeURIComponent(token)}` : "";
+      window.open(`/api/factures/${facture.id}/pdf${query}`, "_blank");
     },
     async supprimer(facture) {
       const confirmation = await Swal.fire({

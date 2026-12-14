@@ -26,7 +26,7 @@
               v-model.trim="email"
               type="email"
               class="form-control border-start-0"
-              placeholder="admin@resitfacturation.com"
+              placeholder="facturation@resit.com"
               autocomplete="email"
               required
             />
@@ -127,3 +127,4 @@ export default {
   object-fit: contain;
 }
 </style>
+

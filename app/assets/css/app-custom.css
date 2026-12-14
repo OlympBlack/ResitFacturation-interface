@@ -89,6 +89,8 @@ body,
 
 .app-sidebar .main-sidebar {
   background-color: transparent !important;
+  margin-block-start: 3.75rem !important;
+  padding-block-end: 0 !important;
   height: calc(100vh - 3.75rem) !important;
   display: flex;
   flex-direction: column;
@@ -108,7 +110,8 @@ body,
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  padding-bottom: 10px;
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
 }
 
 .app-sidebar .main-menu .rf-has-sub {

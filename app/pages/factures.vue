@@ -56,7 +56,7 @@
                         </nuxt-link>
                         <button
                           type="button"
-                          class="badge bg-success d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
+                          class="badge bg-purple d-inline-flex align-items-center justify-content-center p-2 text-white border-0 shadow-sm"
                           style="cursor: pointer; width: 30px; height: 30px; border-radius: 6px;"
                           title="Télécharger le PDF"
                           v-tooltip="'Télécharger le PDF'"
